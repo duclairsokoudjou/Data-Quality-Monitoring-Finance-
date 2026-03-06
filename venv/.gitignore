@@ -1,0 +1,11 @@
+venv/ 
+
+__pycache__/ 
+*.pyc 
+.env 
+data/raw/
+data/processed/ 
+*.csv 
+data_quality_dbt/target/ 
+data_quality_dbt/dbt_packages/ 
+data_quality_dbt/logs/ 

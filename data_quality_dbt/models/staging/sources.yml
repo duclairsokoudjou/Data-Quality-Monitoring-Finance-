@@ -1,0 +1,70 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Données Open Food Facts brutes — base produits alimentaires mondiale"
+    schema: raw
+    tables:
+      - name: raw_products
+        description: "Produits alimentaires — Open Food Facts export complet"
+
+        freshness:
+          warn_after: { count: 30, period: day }
+          error_after: { count: 90, period: day }
+        loaded_at_field: ingested_at
+
+        columns:
+          # Identifiants
+          - name: code
+            description: "Code-barres EAN unique du produit"
+            tests: [not_null]
+
+          - name: product_name
+            description: "Nom du produit tel qu'affiché sur l'emballage"
+
+          - name: brands
+            description: "Marque(s) du produit"
+
+          - name: categories
+            description: "Catégories hiérarchiques du produit (ex: Pâtes à tartiner, Petit-déjeuner)"
+
+          - name: countries
+            description: "Pays où le produit est vendu (ex: France, Belgique)"
+
+          #  Valeurs nutritionnelles
+          - name: energy_100g
+            description: "Valeur énergétique pour 100g en kcal"
+
+          - name: fat_100g
+            description: "Quantité de lipides pour 100g en grammes"
+
+          - name: carbohydrates_100g
+            description: "Quantité de glucides pour 100g en grammes"
+
+          - name: proteins_100g
+            description: "Quantité de protéines pour 100g en grammes"
+
+          - name: salt_100g
+            description: "Quantité de sel pour 100g en grammes"
+
+          #  Scores
+          - name: nutriscore_grade
+            description: "Note Nutri-Score : a (meilleur) à e (moins bon)"
+
+          - name: nova_group
+            description: "Niveau de transformation : 1 (brut) à 4 (ultra-transformé)"
+
+          #  Dates
+          - name: created_datetime
+            description: "Date de création de la fiche produit sur Open Food Facts"
+
+          - name: last_modified_datetime
+            description: "Date de dernière modification de la fiche produit"
+
+          #  Tracking ingestion
+          - name: ingested_at
+            description: "Timestamp d'ingestion dans le data warehouse"
+            tests: [not_null]
+
+          - name: source_file
+            description: "Nom du fichier source utilisé pour l'ingestion"

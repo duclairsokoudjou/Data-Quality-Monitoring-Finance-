@@ -1,0 +1,10 @@
+
+data/raw/
+logs/
+venv/
+*.csv
+*.gz
+__pycache__/
+.env
+target/
+dbt_packages/

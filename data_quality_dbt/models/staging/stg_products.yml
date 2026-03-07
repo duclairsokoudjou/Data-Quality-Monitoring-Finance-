@@ -1,0 +1,194 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: >
+      Produits Open Food Facts standardisés avec couverture tests complète.
+      Anomalies conservées intentionnellement pour être détectées dans les marts.
+      Contient flags d'anomalies, catégories calculées et indicateurs de complétude.
+
+    columns:
+      #  Identifiant
+      - name: product_id
+        description: "Code-barres EAN — clé primaire"
+        tests:
+          - not_null:
+              severity: error
+          - unique:
+              severity: error
+
+      #  Textes
+      - name: product_name
+        description: "Nom du produit"
+        tests:
+          - not_null:
+              severity: warn
+
+      - name: brand
+        description: "Marque principale"
+        tests:
+          - not_null:
+              severity: warn
+
+      - name: categories
+        description: "Catégories complètes"
+
+      - name: main_category
+        description: "Première catégorie extraite"
+
+      - name: countries
+        description: "Pays de vente complets"
+
+      - name: main_country
+        description: "Premier pays extrait"
+
+      #  Valeurs nutritionnelles
+      - name: energy_kcal
+        description: "Énergie pour 100g en kcal"
+        tests:
+          - not_null:
+              severity: warn
+
+      - name: fat_g
+        description: "Lipides pour 100g en grammes"
+        tests:
+          - not_null:
+              severity: warn
+
+      - name: carbs_g
+        description: "Glucides pour 100g en grammes"
+        tests:
+          - not_null:
+              severity: warn
+
+      - name: proteins_g
+        description: "Protéines pour 100g en grammes"
+        tests:
+          - not_null:
+              severity: warn
+
+      - name: salt_g
+        description: "Sel pour 100g en grammes"
+        tests:
+          - not_null:
+              severity: warn
+
+      #  Scores
+      - name: nutriscore_grade
+        description: "Nutri-Score brut : a, b, c, d ou e"
+        tests:
+          - accepted_values:
+              values: ["a", "b", "c", "d", "e"]
+              severity: warn
+
+      - name: nutriscore_label
+        description: "Nutri-Score lisible : A — Excellent... E — Très mauvais"
+        tests:
+          - not_null:
+              severity: warn
+
+      - name: nova_group
+        description: "Groupe NOVA 1 à 4"
+        tests:
+          - accepted_values:
+              values: [1, 2, 3, 4]
+              severity: warn
+
+      - name: nova_label
+        description: "NOVA lisible : 1 — Non transformé... 4 — Ultra-transformé"
+        tests:
+          - not_null:
+              severity: warn
+
+      #  Flags calculés
+      - name: is_ultra_processed
+        description: "TRUE si produit ultra-transformé (NOVA 4)"
+        tests:
+          - not_null:
+              severity: error
+
+      - name: is_healthy
+        description: "TRUE si Nutriscore A ou B"
+        tests:
+          - not_null:
+              severity: error
+
+      - name: categorie_sel
+        description: "Peu salé / Salé / Très salé / Non renseigné"
+        tests:
+          - not_null:
+              severity: warn
+          - accepted_values:
+              values:
+                [
+                  "Peu salé (<0.6g)",
+                  "Salé (0.6-1.5g)",
+                  "Très salé (>1.5g)",
+                  "Non renseigné",
+                ]
+              severity: warn
+
+      - name: categorie_calories
+        description: "Peu calorique / Calorique / Très calorique / Non renseigné"
+        tests:
+          - not_null:
+              severity: warn
+          - accepted_values:
+              values:
+                [
+                  "Peu calorique (<200kcal)",
+                  "Calorique (200-400kcal)",
+                  "Très calorique (>400kcal)",
+                  "Non renseigné",
+                ]
+              severity: warn
+
+      - name: profil_nutritionnel_complet
+        description: "TRUE si les 5 valeurs nutritionnelles sont renseignées"
+        tests:
+          - not_null:
+              severity: error
+
+      #  Flags anomalies
+      - name: flag_energie_aberrante
+        description: "TRUE si énergie > 900 kcal/100g — valeur impossible"
+        tests:
+          - not_null:
+              severity: error
+
+      - name: flag_fat_aberrant
+        description: "TRUE si lipides > 100g/100g — valeur impossible"
+        tests:
+          - not_null:
+              severity: error
+
+      - name: flag_sel_aberrant
+        description: "TRUE si sel > 100g/100g — valeur impossible"
+        tests:
+          - not_null:
+              severity: error
+
+      - name: flag_proteines_aberrant
+        description: "TRUE si protéines > 100g/100g — valeur impossible"
+        tests:
+          - not_null:
+              severity: error
+
+      #  Dates
+      - name: annee_creation
+        description: "Année de création de la fiche produit"
+
+      - name: created_at
+        description: "Date de création sur Open Food Facts"
+
+      - name: updated_at
+        description: "Date de dernière modification"
+
+      - name: ingested_at
+        description: "Timestamp d'ingestion dans le data warehouse"
+        tests:
+          - not_null:
+              severity: error
+
+      - name: source_file
+        description: "Nom du fichier source utilisé pour l'ingestion"

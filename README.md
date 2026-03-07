@@ -29,21 +29,9 @@ L'objectif : détecter, quantifier et visualiser automatiquement les anomalies d
 
 ##  Architecture du Pipeline
 
-```
-Open Food Facts (CSV 3GB)
-        ↓
-Python (ingestion)
-        ↓
-PostgreSQL raw.raw_products (500K lignes)
-        ↓
-dbt staging → stg_products (nettoyage + flags anomalies)
-        ↓
-dbt intermediate → int_products_scored (score qualité 0-100)
-        ↓
-dbt marts → mart_data_quality / mart_anomalies / mart_duplicates
-        ↓
-Power BI Dashboard "Data Health"
-```
+<img width="1080" height="518" alt="image" src="https://github.com/user-attachments/assets/b56c96b5-d90d-42d8-8697-32bbce8632ad" />
+
+
 
 ---
 

@@ -69,6 +69,8 @@ Nutrition 2<img width="1808" height="1075" alt="image" src="https://github.com/u
 - Valeurs aberrantes détectées par type
 - Anomalies nutritionnelles critiques
 
+
+<a href="https://drive.google.com/drive/folders/1CEPccx5mPwDjiUn82gswXo0ln_93X_ZA?usp=sharing">Dashboard ici</a>
 ---
 
 ##  Tests dbt — Règles Métier
@@ -176,7 +178,7 @@ projet_data_quality/
 
 ## Auteur : Duclair SOKOUDJOU
 ## Mail : duclairsokoudjou@gmail.com
-## Linkedin : https://www.linkedin.com/feed/
+## Linkedin : <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">Duclair SOKOUDJOU</a>
 
 Analytics Engineer
 Stack : Python • PostgreSQL • dbt Core • Power BI
